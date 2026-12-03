@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BookOpen } from "lucide-react";
 import { About } from "@/components/about";
 import { ArticleRows } from "@/components/article-list";
 import { Contact } from "@/components/contact";
@@ -18,14 +17,14 @@ export default async function HomePage() {
     <div className="shell">
       <Hero />
       <ProjectGrid />
-      <About />
       <section id="writing" className="content-section" aria-labelledby="writing-title">
         <div className="section-bar">
-          <SectionHeading id="writing-title" label="DATA BANK" title="智库档案" />
-          <Link className="button button-outline" href="/writing/"><BookOpen size={16} />完整归档</Link>
+          <SectionHeading id="writing-title" label="Journal" title="Writing" />
+          <Link className="button button-outline" href="/writing/">Browse archive</Link>
         </div>
         <ArticleRows entries={archive} />
       </section>
+      <About />
       <Contact />
     </div>
   );

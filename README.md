@@ -1,6 +1,6 @@
-# Studio Alex · 星海档案
+# Studio Alex
 
-以 Alex Chen 为示例身份的个人作品集，视觉借鉴太空歌剧和 Art Deco 终端。运行使用 Next.js App Router、TypeScript、Tailwind CSS、Framer Motion 和 Lucide React。
+以 Alex Chen 为示例身份的个人作品集。Next.js App Router 负责路由和静态导出，TypeScript 定义内容模型，Tailwind CSS 处理基础样式和工具类，Framer Motion 用于导航指示器，Lucide 提供界面图标。字体随站点打包。
 
 ## 本地运行
 
@@ -9,42 +9,41 @@
 ```sh
 npm ci
 npm run dev
-npm run typecheck
-npm run build
 ```
 
-开发地址为 http://localhost:3000。生产构建静态导出至 `out/`，并统一 Windows 上生成的预取分段文件名。GitHub Actions 通过 `SITE_URL` 注入实际 Pages 地址。也可通过 `.env.local` 配置其他静态托管环境的 canonical、OpenGraph、RSS 和 sitemap。
+开发地址为 http://localhost:3000。用 `npm run typecheck` 检查类型，用 `npm run build` 生成 `out/`。构建结束时统一路由预取文件名，修正 Next.js 在 Windows 上导出的路径分隔符。静态托管应启用目录索引，并为无匹配路径返回导出的 `404.html`。通过 `.env.local` 中的 `SITE_URL` 覆盖 canonical、OpenGraph、RSS 和 sitemap 使用的站点地址。
 
 ## 目录
 
 ```text
 app/
-  layout.tsx           全局字体、主题、导航与元数据
-  page.tsx             开拓者档案、项目、行迹、智库和通讯
-  globals.css          色彩变量、切角和公共控件
-  styles/              模块、档案页面、项目预览和指令面板样式
-  work/[slug]/         四个可直接访问的任务简报
-  writing/             年份和标签归档、Markdown 详情及右侧目录
+  layout.tsx           根布局、字体、全局元数据
+  page.tsx             首页
+  globals.css          主题变量、网格、导航和公共控件
+  styles/              首页、项目画面、阅读页和命令面板样式
+  work/[slug]/         项目案例页
+  writing/             归档与 Markdown 文章页
   feed.xml/            RSS 路由
-  sitemap.ts           站点地图
-  not-found.tsx        跃迁坐标丢失
-components/
-  chamfer-card.tsx     切角框与准星
-  orbit-scene.tsx      Canvas 星轨
-  command-palette.tsx  可键盘操作的指令面板
-  sound-toggle.tsx     默认静音的 Web Audio 音效
-content/               个人资料、履历、技能、案例和 Markdown
-lib/                   Markdown 构建、站点元数据和日期
-public/                行星图片、可下载示例简历
-.github/workflows/     GitHub Pages 部署工作流
+  sitemap.ts           sitemap
+  not-found.tsx        404
+components/            导航、主题、命令面板、项目、归档和表单
+content/
+  profile.ts           身份、站内导航、工具箱和经历
+  projects.ts          项目案例、成果数据、参考项目链接
+  articles.ts          文章索引与标签
+  articles/            Markdown 正文
+lib/                   Markdown 构建、日期和站点元数据
+public/                首屏图片和下载简历
+scripts/               PDF 简历源文件及静态导出文件名修正
 ```
 
-## 内容与交互
+## 示例内容和交互
 
-- `content/profile.ts` 保存示例身份、编号、时区、社交链接和邮箱。联系表单在浏览器内生成经过验证的邮件草稿，正式使用时需要配置可收信的邮箱。
-- 案例卡片采用原型界面和技术标识。案例中的数字记录研究范围，外部链接指向标注的开源参考。
-- 文章索引在 `content/articles.ts` 中配置，正文保存在 `content/articles/`。索引提供中文标题和摘要，英文 Markdown 正文提供语法高亮和自动目录。
-- 默认星海暗夜主题。右上角切换空间站浅色或开启音效。`⌘/Ctrl + K` 支持按中文、英文、标签和档案编号检索。
-- 首屏原创行星观测图使用内置 ImageGen 生成，压缩为 `public/images/meridian-system.webp`。生成提示词如下。
+- 在 `content/profile.ts` 修改身份、时区、邮箱和链接。示例邮箱使用保留域名，社交链接指向案例引用的开源团队。
+- 项目画面为概念原型。案例的成果数据描述原型范围，外部 Demo 和 GitHub 链接指向标注的开源参考。新项目需在 `components/project-art.tsx` 注册其画面。
+- 新文章在 `content/articles.ts` 注册，并将同名 Markdown 写入 `content/articles/`。目录及阅读时间由正文生成。高亮依赖标准围栏代码块中的语言标识。
+- `⌘ K` 或 `Ctrl K` 打开命令面板，支持搜索标题、摘要和标签。面板内可选择跟随系统主题。复制邮箱使用浏览器剪贴板 API，在 HTTPS 或 localhost 上可用。
+- 联系表单演示本地校验与提交状态。下载简历是可独立打开的 PDF。编辑简历源文件后，用装有 ReportLab 的 Python 运行 `python scripts/make_resume.py` 重新生成。
+- 首屏照片由内置 imagegen 生成并压缩为 WebP。提示词如下。
 
-> Create an original photoreal cinematic planetary observation plate for a premium Art Deco science-fiction personal portfolio. Wide landscape image 3:2. No lettering, no symbols, no UI, no overlays, no watermark. A single enormous ringed exoplanet centered slightly right, portrait of the whole sphere. Its cold silver-blue southern limb is in partial shadow while a crisp, warm champagne sunrise rim catches its upper left edge. Intricate low-contrast slate and ultramarine cloud banding, fine texture from telescope photography. The single thin muted silver ring rises from bottom left to top right at a modest diagonal, with elegant closely spaced thin ring divisions and dark gaps. Center the whole visible globe at about x=60%, y=48%; keep 20% deep near-black indigo breathing room around main subject on every edge. Tiny sparse sharp background stars, nearly black flat deep space at far edges (match #0B0D14). Severe refined lighting, painterly realism, restrained color, deeply immersive; no purple neon, no burst, no fantasy creatures, no existing game objects.
+> Generate a single photorealistic editorial architectural photograph for Studio Alex, a Swiss editorial design engineer portfolio. Landscape 4:3. Close upward view of monumental exposed board-formed concrete stairs, angular intersecting slabs and a square skylight. High contrast black-and-white with silvery warm-neutral grain, daylight from upper right slicing diagonally across the concrete. A large shadowed mass at bottom left and a crisp diagonal stair rising from left to right. Put visual tension around the center and right of the crop, clean geometry, tangible subtle grain. Architectural magazine, analog 35mm, quiet and spare. Realistic construction and surfaces. No people, no text, no borders, no watermarks, no graphics.

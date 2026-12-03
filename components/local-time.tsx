@@ -19,5 +19,5 @@ export function LocalTime() {
     const interval = window.setInterval(update, TICK_INTERVAL);
     return () => window.clearInterval(interval);
   }, []);
-  return <span className="mono location-time" aria-label={`上海当地时间 ${time}`}>{profile.location}<span aria-hidden="true"> / </span>{time && <time dateTime={time}>{time}</time>}</span>;
+  return <span className="mono location-time">{profile.location}{time && <time> / {time}</time>}</span>;
 }
