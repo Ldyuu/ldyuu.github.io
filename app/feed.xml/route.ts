@@ -12,12 +12,12 @@ function xml(value: string) {
 export function GET() {
   const items = articles.map((article) => {
     const url = xml(new URL(`/writing/${article.slug}/`, siteUrl).href);
-    return `<item><title>${xml(article.title)}</title><link>${url}</link><guid>${url}</guid><description>${xml(article.summary)}</description><pubDate>${new Date(article.date).toUTCString()}</pubDate></item>`;
+    return `<item><title>${xml(article.titleZh)}</title><link>${url}</link><guid>${url}</guid><description>${xml(article.summary)}</description><pubDate>${new Date(article.date).toUTCString()}</pubDate></item>`;
   }).join("\n");
   const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>${xml(siteTitle)}</title><link>${xml(siteUrl.href)}</link>
-<description>${xml(profile.description)}</description><language>en</language>
+<description>${xml(profile.description)}</description><language>zh-CN</language>
 <atom:link href="${xml(new URL("/feed.xml", siteUrl).href)}" rel="self" type="application/rss+xml"/>
 ${items}
 </channel></rss>`;

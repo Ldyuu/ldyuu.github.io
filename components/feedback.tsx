@@ -10,7 +10,6 @@ const TOAST_DURATION = 3800;
 
 export function Feedback({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<Toast | null>(null);
-
   useEffect(() => {
     if (!toast) return;
     const timeout = window.setTimeout(() => setToast(null), TOAST_DURATION);
@@ -27,17 +26,21 @@ export function Feedback({ children }: { children: ReactNode }) {
   );
 }
 
-export function useCopyEmail() {
+export function useNotify() {
   const notify = useContext(ToastContext);
-  if (!notify) throw new Error("useCopyEmail requires a Feedback provider");
+  if (!notify) throw new Error("Toast feedback requires a Feedback provider");
+  return notify;
+}
 
+export function useCopyEmail() {
+  const notify = useNotify();
   return async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
-      notify({ message: "Email address copied" });
+      notify({ message: "邮箱已复制到剪贴板。" });
     } catch (error) {
       console.error("Clipboard write failed", error);
-      notify({ message: "Couldn’t access the clipboard. Select the email in Contact to copy it.", error: true });
+      notify({ message: "无法访问剪贴板，可在星际通讯模块选中邮箱地址。", error: true });
     }
   };
 }

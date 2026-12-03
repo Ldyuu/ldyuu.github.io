@@ -1,4 +1,4 @@
-const articleDate = new Intl.DateTimeFormat("en", {
+const articleDate = new Intl.DateTimeFormat("zh-CN", {
   dateStyle: "medium",
   timeZone: "UTC",
 });
