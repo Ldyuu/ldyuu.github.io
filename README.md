@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-开发地址为 http://localhost:3000。用 `npm run typecheck` 检查类型，用 `npm run build` 生成 `out/`。静态托管应启用目录索引，并为无匹配路径返回导出的 `404.html`。通过 `.env.local` 中的 `SITE_URL` 覆盖 canonical、OpenGraph、RSS 和 sitemap 使用的站点地址。
+开发地址为 http://localhost:3000。用 `npm run typecheck` 检查类型，用 `npm run build` 生成 `out/`。构建结束时统一路由预取文件名，修正 Next.js 在 Windows 上导出的路径分隔符。静态托管应启用目录索引，并为无匹配路径返回导出的 `404.html`。通过 `.env.local` 中的 `SITE_URL` 覆盖 canonical、OpenGraph、RSS 和 sitemap 使用的站点地址。
 
 ## 目录
 
@@ -34,7 +34,7 @@ content/
   articles/            Markdown 正文
 lib/                   Markdown 构建、日期和站点元数据
 public/                首屏图片和下载简历
-scripts/make_resume.py PDF 示例简历源文件
+scripts/               PDF 简历源文件及静态导出文件名修正
 ```
 
 ## 示例内容和交互

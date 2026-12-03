@@ -11,7 +11,7 @@ export const profile = {
   availability: "Available for select projects",
   social: [
     { label: "GitHub · Observable", href: "https://github.com/observablehq" },
-    { label: "LinkedIn · Observable", href: "https://www.linkedin.com/company/observablehq/" },
+    { label: "LinkedIn · Observable", href: "https://www.linkedin.com/company/observable/" },
   ],
 } as const;
 

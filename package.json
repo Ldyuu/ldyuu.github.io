@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
+    "postbuild": "node scripts/normalize-segments.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "engines": { "node": ">=20.9.0" },
